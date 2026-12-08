@@ -110,12 +110,43 @@ class DockgeCard extends HTMLElement {
     return (this._config.icons && this._config.icons[stackName]) || STACK_ICONS[stackName] || 'mdi:docker';
   }
 
-  _getGlobalSummary() {
-    for (const id in this._hass.states) {
-      if (id.match(/^sensor\.dockge_server_.*_global_summary$/)) return this._hass.states[id];
+_getGlobalSummary() {
+  // Normal multi-agent mode
+  for (const id in this._hass.states) {
+    if (id.match(/^sensor\.dockge_server_.*_global_summary$/)) {
+      return this._hass.states[id];
     }
-    return null;
   }
+
+  // Single-agent fallback
+  for (const id in this._hass.states) {
+    if (id.match(/^sensor\.dockge_server_.*_server_summary$/)) {
+      const summary = this._hass.states[id];
+      const a = summary.attributes;
+      const name = a.agent_name;
+
+      if (!name) continue;
+
+      return {
+        state: summary.state,
+        attributes: {
+          agent_name: name,
+          total_containers: a.total_containers ?? 0,
+          running_containers: a.running_containers ?? Number(summary.state),
+          agents: {
+            [name]: {
+              stacks: a.stacks || [],
+              total_containers: a.total_containers ?? 0,
+              running_containers: a.running_containers ?? Number(summary.state)
+            }
+          }
+        }
+      };
+    }
+  }
+
+  return null;
+}
 
   _getUpdatesAvailable(serverName) {
     const slug = serverName.toLowerCase().replace(/[^a-z0-9]/g, '_');
