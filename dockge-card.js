@@ -113,14 +113,14 @@ class DockgeCard extends HTMLElement {
 _getGlobalSummary() {
   // Normal multi-agent mode
   for (const id in this._hass.states) {
-    if (id.match(/^sensor\.dockge_server_.*_global_summary$/)) {
+    if (id.match(/^sensor\.dockge_server_.*global_summary$/)) {
       return this._hass.states[id];
     }
   }
 
   // Single-agent fallback
   for (const id in this._hass.states) {
-    if (id.match(/^sensor\.dockge_server_.*_server_summary$/)) {
+    if (id.match(/^sensor\.dockge_server_.*server_summary$/)) {
       const summary = this._hass.states[id];
       const a = summary.attributes;
       const name = a.agent_name;
