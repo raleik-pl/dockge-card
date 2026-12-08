@@ -3,7 +3,7 @@
  * Auto-discovers servers and stacks from Dockge HA entities.
  */
 
-const CARD_VERSION = '1.6.0';
+const CARD_VERSION = '1.6.1';
 
 // Global popup state — survives card element re-creation by HA/bubble
 if (!window.__dockgePopup) {
@@ -124,7 +124,8 @@ _getGlobalSummary() {
       const summary = this._hass.states[id];
       const a = summary.attributes;
       const name = a.agent_name;
-
+      console.log('Dockge fallback:', id, name, a);
+      
       if (!name) continue;
 
       return {
@@ -144,7 +145,10 @@ _getGlobalSummary() {
       };
     }
   }
-
+  console.log(
+    'Dockge summary candidates:',
+    Object.keys(this._hass.states).filter(id => id.includes('dockge') && id.includes('summary'))
+  );
   return null;
 }
 
