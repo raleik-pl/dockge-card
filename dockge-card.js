@@ -434,7 +434,7 @@ _getGlobalSummary() {
       @keyframes dockgeFadeIn { from { opacity: 0; } to { opacity: 1; } }
       .dockge-popup {
         background: var(--card-background-color, #1c1c1c); border-radius: 16px; padding: 20px;
-        max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto;
+        max-width: 100%; width: max-content; max-height: 80vh; overflow-y: auto;
         box-shadow: 0 8px 32px rgba(0,0,0,0.4); animation: dockgeSlideUp 0.2s ease;
         color: var(--primary-text-color, #fff);
       }
